@@ -1,10 +1,10 @@
 # Helping with OpenFruit
 
-Thank you. You do not have to be a programmer: playing your games and reporting what goes wrong is just as useful.
+Thanks for wanting to help! You don't need to be a programmer. Playing your games and telling me what's broken helps just as much.
 
 ## Report a problem
 
-Open an [issue](../../issues/new/choose) with the name of the game, the machine it runs on, and what happens. If you know how the real machine or MFME behaves, say that too. **Never attach ROMs or layouts.** A screenshot of the fault is fine.
+Open an [issue](../../issues/new/choose) and tell me the game, the machine it runs on, and what happens. If you know what the real machine or MFME does, tell me that too. **Never attach ROMs or layouts.** A screenshot of the problem is fine.
 
 ## Change the code
 
@@ -24,5 +24,5 @@ By sending a change you agree to publish it under the [BSD 3-Clause licence](LIC
 
 ## Good places to start
 
-- Games for the machines that nobody has tried yet: Inder, Coinmaster, Mach2000, IGT S-Plus, IGT S2000 and relay machines.
+- Trying games on the machines I couldn't test: Inder, Coinmaster, Mach2000, IGT S-Plus, IGT S2000 and relay machines.
 - The known problems in [CHANGELOG.md](CHANGELOG.md).
