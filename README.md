@@ -2,13 +2,15 @@
 
 [Website](https://itsukos.github.io/OpenFruit/) | [Download](../../releases)
 
-OpenFruit plays classic British fruit machines on Windows. It is based on MFME, the Multi Fruit Machine Emulator that C.J. Wren wrote and shared freely from 1997 to 2020, and continues that work.
+Play the old British fruit machines on your PC, using the games you already have.
 
-MFME's source code is lost, so OpenFruit is a new program. It plays the games that were made for MFME, with source code that anybody can read, build and improve. It does not need MFME, and contains none of its files.
+OpenFruit is based on MFME, the emulator C.J. Wren made and gave away for free from 1997 to 2020. The source code was lost, but I didn't want all of that work to end there. So this is a new program that carries it on. It opens the games people made for MFME, and you don't need MFME to run it.
 
-**OpenFruit is free. If you paid for it, you have been tricked.** The real one is always free at [itsukos.github.io/OpenFruit](https://itsukos.github.io/OpenFruit/).
+**It's free. If you paid for it, you've been tricked.** The real one is always free at [itsukos.github.io/OpenFruit](https://itsukos.github.io/OpenFruit/).
 
-**This is a beta version. Some games and features might not work yet.** It plays these machines:
+**It's still in beta, so some stuff might not work yet.**
+
+## What it can play
 
 | Maker | Machines |
 |---|---|
@@ -20,30 +22,30 @@ MFME's source code is lost, so OpenFruit is a new program. It plays the games th
 | Ace | Video, System 1, spACE |
 | Others | Astra System 1, Heber Pluto 5, Project Coin Proconn, PCL Maxi, and the board that MFME calls Blackbox |
 
-These are there too, but nobody has tried them with a real game yet, because we have none: Inder, Coinmaster, Mach2000 (three kinds), IGT S-Plus, IGT S2000, and machines that work with relays. Small test programs run on them. If you have a game for one, please [tell us](../../issues) what happens.
+Inder, Coinmaster, Mach2000 (three kinds), IGT S-Plus, IGT S2000 and relay machines are in there too, but I don't have any games to test them with. They've only run small test programs. If you have a game for one, [let me know how it goes](../../issues).
 
 ![The OpenFruit window, with invented example games](docs/launcher.png)
 
 ## What you need
 
 - Windows 10 or 11, 64-bit. Names with a pound sign need Windows 11 if Windows is set to use UTF-8 everywhere.
-- Your own games. OpenFruit has none, and cannot tell you where to get them.
+- Your own games. None are included, so please don't ask me where to get them.
 
 ## Install
 
 1. Download the zip file from the [Releases page](../../releases).
-2. Unpack it into any folder.
-3. Start `OpenFruitLauncher.exe` and choose the folder with your games. It must have a folder for each game, with its `.gam` file inside.
+2. Unpack it anywhere you like.
+3. Start `OpenFruitLauncher.exe` and pick your games folder. Each game needs its own folder in there, with its `.gam` file inside.
 
-The program is not signed, so Windows may ask whether you trust it.
+Windows might warn you the first time, because the program isn't signed.
 
-Your games folder is only read. Credits, memory and settings of the machines are saved in `%LOCALAPPDATA%\OpenFruit`.
+Your games folder is never changed. Credits, saves and settings go in `%LOCALAPPDATA%\OpenFruit`.
 
-## Games that have not been tried
+## Got a game I haven't tried?
 
-OpenFruit converts games by itself when you open them: it reads the `.gam` file, the layout and the ROMs that were made for MFME, and plays from a copy of its own. There is nothing to run first, and your files do not change. Put the game in a folder of its own in your games folder, and press F5 in the launcher.
+Try it anyway! If it was made for MFME, OpenFruit converts it when you open it. There's nothing to set up, and your original files are never touched. Just put the game in its own folder inside your games folder and press F5 in the launcher.
 
-If nobody has tried a game yet, OpenFruit says so the first time you open it. It may still work. If something is wrong, look under "Set up the machine" in the menu of the right mouse button, or correct the layout with "Edit the layout", and please [report it](../../issues).
+The first time you open it, you'll get a message saying it hasn't been tested. It might work perfectly, or it might not. If something's wrong, right-click inside the game and look under "Set up the machine", or fix the layout with "Edit the layout". Then please [tell me about it](../../issues).
 
 ## Keys in the launcher
 
@@ -56,15 +58,15 @@ If nobody has tried a game yet, OpenFruit says so the first time you open it. It
 | Ctrl+Page Up and Page Down | Go through the list on the left |
 | F5 | Look for new games |
 
-In a game, the keys are those of its layout. Click with the right mouse button for the menu, with the volume, the size, full screen (F11) and the switches behind the door. "Set up the machine" has its keys for stake, jackpot and percentage and its small switches, and can clear its memory: useful when a game was saved while it was locked or out of order. "Go back to how the game came" undoes that.
+Inside a game, the keys are the ones set in its layout. Right-click for the menu: volume, size, full screen (F11) and the switches behind the door. "Set up the machine" has the stake, jackpot and percentage keys. If a game was saved while it was locked or broken, you can clear its memory there, and "Go back to how the game came" undoes everything.
 
 ## Edit a layout
 
-Click on a game in the launcher with the right mouse button and choose "Edit the layout". Click something to change it, drag it to move it, and use "Add" for something new. Pictures can be PNG, JPEG, BMP and others. Everything can be undone until you close the editor. The first time you save, it keeps the layout as it came, and "File" can bring that back. Only the copy that OpenFruit plays changes, never your games folder.
+Right-click a game in the launcher and choose "Edit the layout". Click something to change it, drag it to move it, or use "Add" to put in something new. You can use your own pictures (PNG, JPEG, BMP and others) and undo anything until you close the editor. The original layout is kept, so you can always go back to it from the "File" menu.
 
-## How far it is
+## How well does it work?
 
-About fifteen hundred games were started with OpenFruit to check that they run. That does not mean every feature of every game was played. If one does something wrong, please [report it](../../issues) with its name and machine, but do not attach ROMs or layouts.
+I've started about fifteen hundred games to make sure they run, but I haven't played every feature of every one. If something's broken, please [let me know](../../issues). Tell me the game and the machine, but don't post any ROMs or layouts.
 
 ## Build it yourself
 
@@ -76,7 +78,7 @@ The first time this downloads the compiler, Zig (100 MB), and checks it. The res
 
 ## Help
 
-Testers and programmers are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md). [CHANGELOG.md](CHANGELOG.md) lists what changed.
+Want to help? You don't need to be a programmer. Playing your games and telling me what's broken helps a lot. [CONTRIBUTING.md](CONTRIBUTING.md) has the details, and [CHANGELOG.md](CHANGELOG.md) lists what's new.
 
 ## Rules
 
@@ -87,11 +89,11 @@ Testers and programmers are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md). [CH
 
 The source code of OpenFruit is available under the [BSD 3-Clause licence](LICENSE).
 
-OpenFruit is based on MFME. Its source code was not available, so this is a new program, written by studying how MFME works. The drawing and part of the chips are made to give the same results.
+OpenFruit is based on MFME. I didn't have its source code, so this is a new program, written by studying how MFME works. The drawing and some of the chips are made to give the same results.
 
 - C.J. Wren made MFME. What OpenFruit knows about these machines, and the kind of layouts it uses, come from that work.
 - The processors come from MAME, and are the work of Karl Stenerud, Aaron Giles, Nathan Woods, Olivier Galibert, Juergen Buchmueller, Andrei I. Holub, Miodrag Milanovic, Steve Ellenoff, Manuel Abadia, Couriersud, Michael Zapf, Farfetch'd and R. Belmont. See [third_party/mame](third_party/mame/README.md).
 - The Yamaha sound is [ymfm](https://github.com/aaronsgiles/ymfm) by Aaron Giles. The small dot letters are from the [Adafruit GFX Library](https://github.com/adafruit/Adafruit-GFX-Library).
 - MFME draws with [Graphics32](https://github.com/graphics32/graphics32). `src/draw/bitmap.c` is new code that gives the same results.
 
-OpenFruit is not connected to the makers of the machines or to the MAME project. Names of machines are only used to say what works.
+I'm not connected to MAME or to any of the companies that made the machines. Their names are only here to say what works.
