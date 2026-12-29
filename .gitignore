@@ -1,0 +1,18 @@
+# What build.py and release.py make
+/output/
+/release/
+*.exe
+
+# Never add games
+*.gam
+*.fml
+*.ram
+
+/toolchain/
+__pycache__/
+
+# Pictures of games, if a test leaves any
+/tests/results/
+/tests/sweep*
+/tests/*.log
+*.jpg

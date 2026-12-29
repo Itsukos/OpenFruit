@@ -1,0 +1,32 @@
+name: A problem with a game or the program
+description: Something does not work, or works differently than on the machine
+body:
+  - type: markdown
+    attributes:
+      value: Please do not attach ROMs or layouts, and do not ask where to get games.
+  - type: input
+    id: game
+    attributes:
+      label: Game and machine
+      description: The full name in the launcher, for example with the name of the layout's maker. Leave out if it is not about one game.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what should happen?
+      description: Include how to make it happen, and the text of any error message.
+    validations:
+      required: true
+  - type: dropdown
+    id: mfme
+    attributes:
+      label: If you know MFME: does it do the same?
+      options: ["No, it works in MFME", "Yes, the same in MFME", "I have not tried"]
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Version of OpenFruit and of Windows
+      placeholder: OpenFruit 0.1.0, Windows 11
+    validations:
+      required: true

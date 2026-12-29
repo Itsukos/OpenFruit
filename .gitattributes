@@ -1,0 +1,6 @@
+* text=auto
+*.bat text eol=crlf
+*.ico binary
+*.png binary
+third_party/** -text linguist-vendored
+src/cpu/**/*_ops.* linguist-generated

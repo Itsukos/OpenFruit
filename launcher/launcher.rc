@@ -1,0 +1,18 @@
+1 ICON "openfruit.ico"
+1 24 "app.manifest"
+1 VERSIONINFO
+FILEVERSION 0,1,0,0
+PRODUCTVERSION 0,1,0,0
+FILEOS 0x40004
+FILETYPE 1
+{
+  BLOCK "StringFileInfo" { BLOCK "040904B0" {
+    VALUE "ProductName", "OpenFruit"
+    VALUE "FileDescription", "OpenFruit"
+    VALUE "FileVersion", "0.1.0"
+    VALUE "ProductVersion", "0.1.0"
+    VALUE "OriginalFilename", "OpenFruitLauncher.exe"
+    VALUE "LegalCopyright", "The OpenFruit contributors. BSD 3-Clause licence"
+  } }
+  BLOCK "VarFileInfo" { VALUE "Translation", 0x409, 1200 }
+}

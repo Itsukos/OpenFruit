@@ -1,0 +1,42 @@
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/cache@v4
+        with:
+          path: toolchain
+          key: zig-0.17.1
+      - run: python build.py
+      - run: python tests/checks.py
+      - run: python release.py ${{ github.ref_type == 'tag' && github.ref_name || 'test' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenFruit
+          path: release/*.zip
+  # A tag such as v0.1.0 makes a draft release. Somebody still has to look at it and publish it.
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: OpenFruit
+      - run: gh release create "$TAG" *.zip --repo "$GITHUB_REPOSITORY" --draft --title "OpenFruit ${TAG#v}" --notes "See CHANGELOG.md for what is new. You need your own games."
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
