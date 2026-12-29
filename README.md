@@ -6,6 +6,8 @@ OpenFruit plays classic British fruit machines on Windows. It is based on MFME, 
 
 MFME's source code is lost, so OpenFruit is a new program. It plays the games that were made for MFME, with source code that anybody can read, build and improve. It does not need MFME, and contains none of its files.
 
+**OpenFruit is free. If you paid for it, you have been tricked.** The real one is always free at [itsukos.github.io/OpenFruit](https://itsukos.github.io/OpenFruit/).
+
 **This is a beta version. Some games and features might not work yet.** It plays these machines:
 
 | Maker | Machines |

@@ -29,7 +29,7 @@ const float RAIL_W = 244, TOP = 92, EDGE = 28, GAP = 20, MIN_CARD = 168, NAME_H 
 enum { SCANNED = WM_APP, COVER_READY, STARTED, FAILED, ENDED, COVER_TAKEN, EDITING };
 enum View { ALL, FAVOURITES, RECENT, MACHINE, ABOUT };
 enum Sort { BY_NAME, BY_PLAYED, BY_MACHINE };
-enum Part { NOTHING, PART_CARD, PART_PLAY, PART_HEART, PART_RAIL, PART_SORT, PART_FOLDER, PART_ABOUT, PART_LICENCES, PART_CHOOSE, PART_BAR, PART_TOAST };
+enum Part { NOTHING, PART_CARD, PART_PLAY, PART_HEART, PART_RAIL, PART_SORT, PART_FOLDER, PART_ABOUT, PART_LICENCES, PART_WEBSITE, PART_CHOOSE, PART_BAR, PART_TOAST };
 struct Hit { Part part = NOTHING; int index = -1; bool operator==(const Hit &o) const { return part == o.part && index == o.index; } };
 struct RailRow { View view; wstring machine, label; int count; };
 struct Pixels { UINT w = 0, h = 0; std::vector<uint8_t> data; };
@@ -128,6 +128,7 @@ static bool inside(const D2D1_RECT_F &r, float x, float y) { return x >= r.left 
 static bool inside(const D2D1_ELLIPSE &e, float x, float y) { return std::hypot(x - e.point.x, y - e.point.y) <= e.radiusX; }
 static wstring licences() { return program_folder() + L"\\Licences.txt"; }
 static D2D1_RECT_F licences_place() { const float x = std::min(width - EDGE, RAIL_W + EDGE + 680); return RectF(x - 126, 34, x, 70); }
+static D2D1_RECT_F website_place() { auto r = licences_place(); return RectF(r.left - 118, r.top, r.left - 12, r.bottom); }
 static Hit find(float x, float y) {
     if (!toast.empty() && inside(toast_place(), x, y)) return { PART_TOAST };
     if (x < RAIL_W) {
@@ -136,7 +137,7 @@ static Hit find(float x, float y) {
         if (y >= RAIL_TOP && y < height - RAIL_BOTTOM) for (int i = 0; i < (int)rail.size(); i++) if (y >= rail_y(i) && y < rail_y(i) + ROW) return { PART_RAIL, i };
         return {};
     }
-    if (view == ABOUT) return inside(licences_place(), x, y) && exists(licences()) ? Hit{ PART_LICENCES } : Hit{};
+    if (view == ABOUT) return inside(website_place(), x, y) ? Hit{ PART_WEBSITE } : inside(licences_place(), x, y) && exists(licences()) ? Hit{ PART_LICENCES } : Hit{};
     if (inside(sort_place(), x, y) && !library.games.empty()) return { PART_SORT };
     if (shown.empty()) return library.games.empty() && !scanning && inside(choose_place(), x, y) ? Hit{ PART_CHOOSE } : Hit{};
     if (y < TOP) return {};
@@ -214,11 +215,12 @@ static void draw_card(const Grid &g, int i) {
     if (chosen) outline(RectF(c.left - 2, c.top - 2, c.right + 2, c.bottom + 2), 12, AMBER, 2);
 }
 static void draw_about() {
-    const float left = RAIL_W + EDGE, right = std::min(width - EDGE, left + 680); cherries(left + 32, 58, 64); write(L"OpenFruit", big, RectF(left + 78, 26, right - 134, 62), TEXT); write(L"Version " OPENFRUIT_VERSION L" beta", small_text, RectF(left + 79, 64, right - 134, 84), QUIET);
+    const float left = RAIL_W + EDGE, right = std::min(width - EDGE, left + 680); cherries(left + 32, 58, 64); write(L"OpenFruit", big, RectF(left + 78, 26, right - 252, 62), TEXT); write(L"Version " OPENFRUIT_VERSION L" beta", small_text, RectF(left + 79, 64, right - 252, 84), QUIET);
     float y = 114; const auto part = [&](const wchar_t *title, const wchar_t *text) {
         if (title) { write(title, number, RectF(left, y, right, y + 20), AMBER); y += 22; } IDWriteTextLayout *l = nullptr; body->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING); if (FAILED(writer->CreateTextLayout(text, (UINT32)wcslen(text), body, right - left, 2000, &l))) return;
         l->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR); l->SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, 19, 15); DWRITE_TEXT_METRICS m; l->GetMetrics(&m); target->DrawTextLayout(Point2F(left, y), l, ink(TEXT)); y += m.height + 14; l->Release(); };
-    part(nullptr, ABOUT_BETA L" " ABOUT_WHAT); part(L"Your games", ABOUT_CONVERTER); part(L"In memory", ABOUT_MEMORY); part(L"With thanks", ABOUT_THANKS); part(L"Licence", ABOUT_LICENCE);
+    part(L"Free", ABOUT_FREE); part(L"Beta", ABOUT_BETA L" " ABOUT_WHAT); part(L"Your games", ABOUT_CONVERTER); part(L"In memory", ABOUT_MEMORY); part(L"With thanks", ABOUT_THANKS); part(L"Licence", ABOUT_LICENCE);
+    { const auto r = website_place(); box(r, 8, hot.part == PART_WEBSITE ? CHERRY_LIT : CHERRY); write(L"Website", body, r, 0xFFFFFF, DWRITE_TEXT_ALIGNMENT_CENTER); }
     if (exists(licences())) { const auto r = licences_place(); box(r, 8, hot.part == PART_LICENCES ? RAISED : CARD); write(L"All licences", body, r, TEXT, DWRITE_TEXT_ALIGNMENT_CENTER); }
 }
 static wstring heading() { if (view == MACHINE) return machine_name(machine); return view == ALL ? L"All games" : view == FAVOURITES ? L"Favourites" : L"Played recently"; }
@@ -336,6 +338,7 @@ static void click(Hit h) {
     case PART_SORT: { auto r = sort_place(); int i = menu({ L"By name", L"Last played", L"By machine" }, view == RECENT ? BY_PLAYED : sort_by, on_screen(r.left, r.bottom + 4)); if (i >= 0) { sort_by = (Sort)i; if (view == RECENT) view = ALL; choose(); } break; }
     case PART_FOLDER: case PART_CHOOSE: pick_folder(); break;
     case PART_ABOUT: if (view != ABOUT) { view = ABOUT; choose(); place_edit(); } break;
+    case PART_WEBSITE: ShellExecuteW(window, L"open", ABOUT_WEBSITE, nullptr, nullptr, SW_SHOWNORMAL); break;
     case PART_LICENCES: ShellExecuteW(window, L"open", licences().c_str(), nullptr, nullptr, SW_SHOWNORMAL); break;
     case PART_TOAST: toast.clear(); refresh(); break;
     default: break;
@@ -372,7 +375,7 @@ static LRESULT CALLBACK handle(HWND w, UINT m, WPARAM a, LPARAM b) {
     case WM_PAINT: paint(); return 0; case WM_ERASEBKGND: return 1;
     case WM_SIZE: if (window && a != SIZE_MINIMIZED) { width = (float)LOWORD(b) * k; height = (float)HIWORD(b) * k; if (window_target) window_target->Resize(SizeU(LOWORD(b), HIWORD(b))); place_edit(); scroll_by(0, true); rail_scroll = std::clamp(rail_scroll, 0.f, rail_limit()); } return 0;
     case WM_DPICHANGED: { auto *r = (RECT *)b; if (window_target) window_target->SetDpi((float)LOWORD(a), (float)LOWORD(a)); SetWindowPos(w, nullptr, r->left, r->top, r->right - r->left, r->bottom - r->top, SWP_NOZORDER | SWP_NOACTIVATE); return 0; }
-    case WM_GETMINMAXINFO: { float s = (float)GetDpiForWindow(w) / 96; ((MINMAXINFO *)b)->ptMinTrackSize = { (LONG)(880 * s), (LONG)(620 * s) }; return 0; }
+    case WM_GETMINMAXINFO: { float s = (float)GetDpiForWindow(w) / 96; ((MINMAXINFO *)b)->ptMinTrackSize = { (LONG)(880 * s), (LONG)(710 * s) }; return 0; }
     case WM_MOUSEMOVE: { TRACKMOUSEEVENT t = { sizeof t, TME_LEAVE, w, 0 }; TrackMouseEvent(&t); if (bar_grab >= 0) { Grid g = grid(); auto r = bar_place(g); float track = g.page - (r.bottom - r.top); if (track > 0) { scroll_to = scroll = std::clamp((y - TOP - bar_grab) / track * (g.total - g.page), 0.f, std::max(0.f, g.total - g.page)); refresh(); } } else hover(find(x, y)); return 0; }
     case WM_MOUSELEAVE: hover({}); return 0;
     case WM_SETCURSOR: if (LOWORD(b) == HTCLIENT && (HWND)a == w) { SetCursor(LoadCursorW(nullptr, hot.part == NOTHING || hot.part == PART_CARD || hot.part == PART_BAR ? IDC_ARROW : IDC_HAND)); return TRUE; } break;

@@ -5,6 +5,8 @@ numbered = re.search(r'"ProductVersion", "([^"]+)"', open(os.path.join(R, 'launc
 if version[0].isdigit() and version != numbered: sys.exit(f'launcher.rc says version {numbered}, not {version}')
 READ_ME = """OpenFruit, beta version. Some games and features might not work yet.
 
+OpenFruit is free. If you paid for it, you have been tricked. The real one is always free at https://itsukos.github.io/OpenFruit/
+
 1. Unpack these files into any folder.
 2. Start OpenFruitLauncher.exe and choose the folder with your games.
 3. In a game, click with the right mouse button for the menu.
